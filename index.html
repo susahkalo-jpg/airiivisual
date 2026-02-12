@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEGATIVE SPACE | Fine Art Photography</title>
+    
+    <!-- GOOGLE ADSENSE - AKAN DIISI OTOMATIS DARI ADMIN -->
+    <div id="adsense-header"></div>
+    
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        :root {
+            --bg-black: #000000;
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --accent: #ffffff;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #888888;
+            --border: #222222;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 5rem;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .admin-link {
+            border: 1px solid var(--border);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: -80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 30px 0 40px;
+            max-width: 600px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: black;
+            border: none;
+        }
+
+        .btn-accent:hover {
+            background: #cccccc;
+        }
+
+        /* ADS CONTAINER */
+        .ads-container {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 40px 0;
+        }
+
+        .ads-placeholder {
+            background: #0a0a0a;
+            padding: 20px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border: 1px dashed var(--border);
+        }
+
+        /* GALLERY SECTIONS */
+        .section {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        /* LAYOUT TEMPLATES */
+        .gallery-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .layout-classic {
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+
+        .layout-classic .gallery-item {
+            height: 350px;
+        }
+
+        .layout-masonry {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            grid-auto-flow: dense;
+        }
+
+        .layout-masonry .gallery-item:nth-child(3n) {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+
+        .layout-horizontal {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .layout-horizontal .gallery-item {
+            min-width: 400px;
+            height: 300px;
+            flex-shrink: 0;
+        }
+
+        .layout-fullwidth {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .layout-fullwidth .gallery-item {
+            width: 100%;
+            height: 500px;
+        }
+
+        .layout-minimal {
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        }
+
+        .layout-minimal .gallery-item {
+            height: 400px;
+        }
+
+        /* GALLERY ITEM */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: all 0.5s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .overlay h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .overlay p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* PRICING SECTION */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .features i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        /* ORDER FORM */
+        .order-section {
+            background: var(--bg-dark);
+            padding: 80px;
+            border: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-black);
+            border: 1px solid var(--border);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg-black);
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3.5rem; }
+            h2 { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            h1 { font-size: 2.5rem; }
+            .container { padding: 0 20px; }
+            .order-section { padding: 40px; }
+            .layout-classic { grid-template-columns: 1fr; }
+            .layout-masonry { grid-template-columns: 1fr; }
+            .layout-masonry .gallery-item:nth-child(3n) { grid-row: span 1; grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <div class="logo">NEGATIVE<span>SPACE</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#wedding">Wedding</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin.html" class="admin-link">Admin</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-bg" id="heroImage">
+            <img src="https://images.unsplash.com/photo-1554044473-7b26e6e4c7b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Hero">
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-subtitle" id="heroSubtitle">FINE ART PHOTOGRAPHY</div>
+                <h1 id="heroTitle">NEGATIVE SPACE</h1>
+                <p id="heroDesc">Capturing moments in monochrome elegance. Fine art photography with dramatic contrast and timeless aesthetic.</p>
+                <a href="#portfolio" class="btn">View Work</a>
+                <a href="#contact" class="btn btn-accent">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADSENSE HEADER -->
+    <div id="adsense-header-container" class="ads-container"></div>
+
+    <!-- DYNAMIC GALLERY SECTIONS -->
+    <div id="galleryContainer"></div>
+
+    <!-- ADSENSE MIDDLE -->
+    <div id="adsense-middle-container" class="ads-container"></div>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2>Investment</h2>
+            <div class="pricing-grid" id="pricingGrid"></div>
+        </div>
+    </section>
+
+    <!-- ORDER SECTION -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Book Your Session</h2>
+            <div class="order-section">
+                <div class="form-grid">
+                    <div>
+                        <h3 style="margin-bottom: 30px; color: white;">Personal Information</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="orderName" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" id="orderWA" placeholder="6281234567890">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="orderEmail" placeholder="hello@example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 30px; color: white;">Session Details</h3>
+                        <div class="form-group">
+                            <label>Select Package</label>
+                            <select id="orderPackage">
+                                <option value="Basic - Rp 1.500K">Basic - Rp 1.500.000</option>
+                                <option value="Premium - Rp 2.800K">Premium - Rp 2.800.000</option>
+                                <option value="Exclusive - Rp 4.500K">Exclusive - Rp 4.500.000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Event Date</label>
+                            <input type="date" id="orderDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="orderLocation" placeholder="City / Venue">
+                        </div>
+                        <div class="form-group">
+                            <label>Notes</label>
+                            <textarea rows="4" id="orderNotes" placeholder="Tell us about your vision..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="sendOrder()" class="btn btn-accent" style="width: 100%; margin-top: 30px; padding: 18px;">
+                    <i class="fab fa-whatsapp"></i> Send Booking Request via WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADSENSE FOOTER -->
+    <div id="adsense-footer-container" class="ads-container"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 20px;">NEGATIVE<span>SPACE</span></div>
+                    <p style="color: var(--text-muted); max-width: 300px;">Fine art photography studio based in Jakarta. Capturing timeless moments with dramatic aesthetic.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">Explore</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#portfolio" style="color: var(--text-muted); text-decoration: none;">Portfolio</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#wedding" style="color: var(--text-muted); text-decoration: none;">Wedding</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#about" style="color: var(--text-muted); text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#contact" style="color: var(--text-muted); text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px;">Connect</h4>
+                    <div style="display: flex; gap: 20px;">
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NEGATIVE SPACE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL PREVIEW -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // ==================== LOAD SITE DATA ====================
+        let siteData = {
+            pages: [],
+            galleries: {},
+            layout: 'classic',
+            hero: {},
+            adsense: {},
+            wa: {},
+            pricing: []
+        };
+
+        function loadSiteData() {
+            const saved = localStorage.getItem('negative_space_data');
+            if (saved) {
+                siteData = JSON.parse(saved);
+            } else {
+                // Default data
+                siteData = {
+                    pages: [
+                        { id: 'home', title: 'Home', visible: true },
+                        { id: 'portfolio', title: 'Portfolio', visible: true },
+                        { id: 'wedding', title: 'Wedding', visible: true },
+                        { id: 'about', title: 'About', visible: true },
+                        { id: 'contact', title: 'Contact', visible: true }
+                    ],
+                    galleries: {
+                        portfolio: [
+                            { id: 1, title: 'Urban Elegance', category: 'Portrait', image: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=600', desc: 'Street photography' },
+                            { id: 2, title: 'Midnight Portrait', category: 'Portrait', image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600', desc: 'Studio session' }
+                        ],
+                        wedding: [
+                            { id: 3, title: 'Sarah & Andi', category: 'Wedding', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600', desc: 'Church wedding' }
+                        ]
+                    },
+                    layout: 'classic',
+                    hero: {
+                        title: 'NEGATIVE SPACE',
+                        subtitle: 'FINE ART PHOTOGRAPHY',
+                        desc: 'Capturing moments in monochrome elegance. Fine art photography with dramatic contrast and timeless aesthetic.',
+                        image: ''
+                    },
+                    adsense: {
+                        publisher: '',
+                        slotHeader: '',
+                        slotSidebar: '',
+                        slotFooter: '',
+                        status: 'disabled'
+                    },
+                    wa: {
+                        number: '6281234567890',
+                        message: 'Halo, saya ingin memesan paket photography.'
+                    },
+                    pricing: [
+                        { id: 1, name: 'Basic', price: '1500000', features: ['2 Jam Sesi', '50+ Foto Edit', 'Online Gallery'] },
+                        { id: 2, name: 'Premium', price: '2800000', features: ['4 Jam Sesi', '100+ Foto Edit', 'Online Gallery', 'Album Cetak'] },
+                        { id: 3, name: 'Exclusive', price: '4500000', features: ['Full Day', '200+ Foto Edit', 'Online Gallery', 'Album + Frame', 'Video Highlight'] }
+                    ]
+                };
+            }
+        }
+
+        // ==================== RENDER GALLERIES ====================
+        function renderGalleries() {
+            const container = document.getElementById('galleryContainer');
+            let html = '';
+
+            siteData.pages.forEach(page => {
+                if (page.visible && page.id !== 'home' && page.id !== 'contact' && page.id !== 'about' && siteData.galleries[page.id] && siteData.galleries[page.id].length > 0) {
+                    html += `
+                        <section id="${page.id}" class="section">
+                            <div class="container">
+                                <div class="section-header">
+                                    <h2>${page.title}</h2>
+                                    <span style="color: var(--text-muted);">${siteData.galleries[page.id].length} works</span>
+                                </div>
+                                <div class="gallery-grid layout-${siteData.layout}" id="gallery-${page.id}">
+                                    ${renderGalleryItems(page.id)}
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderGalleryItems(pageId) {
+            if (!siteData.galleries[pageId] || siteData.galleries[pageId].length === 0) {
+                return '<p style="color: var(--text-muted); text-align: center; padding: 50px;">No photos yet</p>';
+            }
+
+            return siteData.galleries[pageId].map(item => `
+                <div class="gallery-item" onclick="openModal('${item.image}')">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <div class="overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.desc || item.category}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== RENDER PRICING ====================
+        function renderPricing() {
+            const container = document.getElementById('pricingGrid');
+            let html = '';
+
+            siteData.pricing.forEach(pkg => {
+                html += `
+                    <div class="pricing-card">
+                        <h3>${pkg.name}</h3>
+                        <div class="price">Rp ${parseInt(pkg.price).toLocaleString()}<span>/paket</span></div>
+                        <ul class="features">
+                            ${pkg.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('')}
+                        </ul>
+                        <button onclick="selectPackage('${pkg.name}', ${pkg.price})" class="btn" style="width: 100%;">Choose Package</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ==================== HERO SECTION ====================
+        function renderHero() {
+            if (siteData.hero.title) document.getElementById('heroTitle').textContent = siteData.hero.title;
+            if (siteData.hero.subtitle) document.getElementById('heroSubtitle').textContent = siteData.hero.subtitle;
+            if (siteData.hero.desc) document.getElementById('heroDesc').textContent = siteData.hero.desc;
+            if (siteData.hero.image) {
+                document.querySelector('.hero-bg img').src = siteData.hero.image;
+            }
+        }
+
+        // ==================== GOOGLE ADSENSE ====================
+        function renderAdsense() {
+            if (siteData.adsense.status === 'enabled' && siteData.adsense.publisher) {
+                // Header Ad
+                document.getElementById('adsense-header-container').innerHTML = `
+                    <div class="ads-placeholder">
+                        <i class="fas fa-ad"></i> Advertisement - Google AdSense
+                        <br><small style="color: #666;">Publisher: ${siteData.adsense.publisher}</small>
+                    </div>
+                `;
+                
+                // Middle Ad
+                document.getElementById('adsense-middle-container').innerHTML = `
+                    <div class="ads-placeholder">
+                        <i class="fas fa-ad"></i> Advertisement - Google AdSense
+                        <br><small style="color: #666;">Slot: ${siteData.adsense.slotSidebar || 'Header'}</small>
+                    </div>
+                `;
+                
+                // Footer Ad
+                document.getElementById('adsense-footer-container').innerHTML = `
+                    <div class="ads-placeholder">
+                        <i class="fas fa-ad"></i> Advertisement - Google AdSense
+                        <br><small style="color: #666;">Slot: ${siteData.adsense.slotFooter || 'Footer'}</small>
+                    </div>
+                `;
+            } else {
+                // Hide ads if disabled
+                document.getElementById('adsense-header-container').style.display = 'none';
+                document.getElementById('adsense-middle-container').style.display = 'none';
+                document.getElementById('adsense-footer-container').style.display = 'none';
+            }
+        }
+
+        // ==================== ORDER SYSTEM ====================
+        function selectPackage(name, price) {
+            document.getElementById('orderPackage').value = `${name} - Rp ${(price/1000).toFixed(0)}K`;
+            document.getElementById('orderPackage').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendOrder() {
+            const name = document.getElementById('orderName').value;
+            const wa = document.getElementById('orderWA').value;
+            const email = document.getElementById('orderEmail').value;
+            const pkg = document.getElementById('orderPackage').value;
+            const date = document.getElementById('orderDate').value;
+            const location = document.getElementById('orderLocation').value;
+            const notes = document.getElementById('orderNotes').value;
+
+            if (!name || !wa || !date) {
+                alert('Please fill in your name, WhatsApp number, and event date!');
+                return;
+            }
+
+            const waNumber = siteData.wa.number || '6281234567890';
+            const message = siteData.wa.message || 'Halo, saya ingin memesan paket photography.';
+            
+            let orderMessage = `*NEGATIVE SPACE PHOTOGRAPHY BOOKING*%0A%0A`;
+            orderMessage += `👤 *Client*%0A`;
+            orderMessage += `Name: ${name}%0A`;
+            orderMessage += `WA: ${wa}%0A`;
+            orderMessage += `Email: ${email || '-'}%0A%0A`;
+            orderMessage += `📸 *Package*%0A`;
+            orderMessage += `${pkg}%0A%0A`;
+            orderMessage += `📅 *Session*%0A`;
+            orderMessage += `Date: ${date}%0A`;
+            orderMessage += `Location: ${location || '-'}%0A%0A`;
+            orderMessage += `📝 *Notes*%0A`;
+            orderMessage += `${notes || '-'}%0A%0A`;
+            orderMessage += `_Sent via Negative Space Booking System_`;
+
+            const waUrl = `https://wa.me/${waNumber}?text=${orderMessage}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // ==================== MODAL ====================
+        function openModal(imageSrc) {
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ==================== MOBILE MENU ====================
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'black';
+                navLinks.style.padding = '30px';
+                navLinks.style.borderBottom = '1px solid #333';
+            }
+        }
+
+        // ==================== INITIALIZE ====================
+        window.onload = function() {
+            loadSiteData();
+            renderHero();
+            renderGalleries();
+            renderPricing();
+            renderAdsense();
+            
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        };
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

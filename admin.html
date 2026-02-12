@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - NEGATIVE SPACE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000, #0a0a0a);
+        }
+
+        .login-box {
+            background: #111;
+            padding: 50px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #333;
+        }
+
+        .login-box h1 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #ddd;
+            transform: translateY(-2px);
+        }
+
+        .admin-panel {
+            display: none;
+            padding: 30px;
+        }
+
+        .admin-header {
+            background: #111;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+            background: #111;
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+
+        .admin-nav button {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #888;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .admin-nav button:hover,
+        .admin-nav button.active {
+            background: white;
+            color: black;
+        }
+
+        .admin-section {
+            display: none;
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .upload-area {
+            background: #1a1a1a;
+            border: 2px dashed #444;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: white;
+            background: #222;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .page-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .page-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .page-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .page-card p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #bb2d3b;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .photo-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .layout-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .layout-card {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .layout-card:hover,
+        .layout-card.active {
+            border-color: white;
+            background: #222;
+        }
+
+        .layout-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .admin-nav {
+                flex-wrap: wrap;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN FORM -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <h1>ADMIN LOGIN</h1>
+            <input type="password" id="passwordInput" placeholder="Enter Admin Password">
+            <button onclick="login()">Login</button>
+            <p style="color: #888; margin-top: 20px; text-align: center;">Default password: admin123</p>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div>
+                <h1 style="font-size: 1.8rem; letter-spacing: -0.02em;">NEGATIVE SPACE</h1>
+                <p style="color: #888;">Admin Dashboard</p>
+            </div>
+            <button onclick="logout()" class="btn" style="background: #333; color: white;">Logout</button>
+        </div>
+
+        <div class="admin-nav">
+            <button onclick="showSection('dashboard')" class="active">Dashboard</button>
+            <button onclick="showSection('pages')">Halaman</button>
+            <button onclick="showSection('gallery')">Gallery</button>
+            <button onclick="showSection('layout')">Template Layout</button>
+            <button onclick="showSection('hero')">Hero Section</button>
+            <button onclick="showSection('ads')">Google AdSense</button>
+            <button onclick="showSection('wa')">WhatsApp Settings</button>
+            <button onclick="showSection('pricing')">Paket Harga</button>
+        </div>
+
+        <!-- SECTION: DASHBOARD -->
+        <div id="section-dashboard" class="admin-section active">
+            <h2 style="margin-bottom: 30px;">Dashboard Overview</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: #1a1a1a; padding: 30px; border-radius: 15px;">
+                    <i class="fas fa-images" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem;" id="totalPhotos">0</h3>
+                    <p style="color: #888;">Total Foto</p>
+                </div>
+                <div style="background: #1a1a1a; padding: 30px; border-radius: 15px;">
+                    <i class="fas fa-file-alt" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem;" id="totalPages">5</h3>
+                    <p style="color: #888;">Halaman Aktif</p>
+                </div>
+                <div style="background: #1a1a1a; padding: 30px; border-radius: 15px;">
+                    <i class="fas fa-eye" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2rem;" id="totalViews">1.2K</h3>
+                    <p style="color: #888;">Site Views</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px;">
+                <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button onclick="showSection('gallery')" class="btn">Upload Foto Baru</button>
+                    <button onclick="showSection('pages')" class="btn">Edit Halaman</button>
+                    <button onclick="window.open('index.html', '_blank')" class="btn">Lihat Website</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PAGES MANAGEMENT -->
+        <div id="section-pages" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Kelola Halaman</h2>
+            <div class="page-list" id="pageList"></div>
+            <button onclick="addNewPage()" class="btn btn-success" style="margin-top: 20px;">
+                <i class="fas fa-plus"></i> Tambah Halaman Baru
+            </button>
+        </div>
+
+        <!-- SECTION: GALLERY UPLOAD -->
+        <div id="section-gallery" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Upload Foto Gallery</h2>
+            <div class="form-group">
+                <label>Pilih Halaman</label>
+                <select id="galleryPageSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Judul Foto</label>
+                <input type="text" id="photoTitle" placeholder="Contoh: Sunset in Bali">
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="photoCategory">
+                    <option value="Wedding">Wedding</option>
+                    <option value="Pre-wedding">Pre-wedding</option>
+                    <option value="Portrait">Portrait</option>
+                    <option value="Landscape">Landscape</option>
+                    <option value="Commercial">Commercial</option>
+                </select>
+            </div>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Klik untuk upload foto</h3>
+                <p style="color: #888;">Drag & drop atau klik area ini</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+            </div>
+            <div id="uploadPreview" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 30px;"></div>
+            
+            <div style="margin-top: 50px;">
+                <h3 style="margin-bottom: 20px;">Foto yang sudah diupload</h3>
+                <div id="existingPhotos" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- SECTION: LAYOUT TEMPLATE -->
+        <div id="section-layout" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Pilih Template Layout</h2>
+            <div class="layout-preview">
+                <div class="layout-card active" onclick="selectLayout('classic')">
+                    <i class="fas fa-th"></i>
+                    <h3>Classic Grid</h3>
+                    <p style="color: #888;">Grid rapi 3 kolom</p>
+                </div>
+                <div class="layout-card" onclick="selectLayout('masonry')">
+                    <i class="fas fa-th-large"></i>
+                    <h3>Masonry</h3>
+                    <p style="color: #888;">Ukuran bervariasi</p>
+                </div>
+                <div class="layout-card" onclick="selectLayout('horizontal')">
+                    <i class="fas fa-arrows-alt-h"></i>
+                    <h3>Horizontal Scroll</h3>
+                    <p style="color: #888;">Slide ke samping</p>
+                </div>
+                <div class="layout-card" onclick="selectLayout('fullwidth')">
+                    <i class="fas fa-expand"></i>
+                    <h3>Full Width</h3>
+                    <p style="color: #888;">Banner lebar penuh</p>
+                </div>
+                <div class="layout-card" onclick="selectLayout('minimal')">
+                    <i class="fas fa-square"></i>
+                    <h3>Minimal</h3>
+                    <p style="color: #888;">2 kolom simpel</p>
+                </div>
+            </div>
+            <button onclick="applyLayout()" class="btn" style="margin-top: 30px;">Terapkan Layout ke Semua Halaman</button>
+            <button onclick="applyLayoutToPage()" class="btn" style="margin-top: 30px; margin-left: 15px;">Terapkan ke Halaman Tertentu</button>
+        </div>
+
+        <!-- SECTION: HERO SECTION -->
+        <div id="section-hero" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Hero Section Settings</h2>
+            <div class="form-group">
+                <label>Judul Hero</label>
+                <input type="text" id="heroTitle" value="NEGATIVE SPACE">
+            </div>
+            <div class="form-group">
+                <label>Subtitle</label>
+                <input type="text" id="heroSubtitle" value="FINE ART PHOTOGRAPHY">
+            </div>
+            <div class="form-group">
+                <label>Deskripsi</label>
+                <textarea id="heroDesc" rows="3">Capturing moments in monochrome elegance. Fine art photography with dramatic contrast.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Hero Background</label>
+                <div class="upload-area" onclick="document.getElementById('heroInput').click()">
+                    <i class="fas fa-image"></i>
+                    <p>Klik untuk ganti background hero</p>
+                    <input type="file" id="heroInput" accept="image/*" style="display: none;" onchange="changeHeroImage(event)">
+                </div>
+            </div>
+            <button onclick="saveHeroSettings()" class="btn" style="margin-top: 20px;">Simpan Perubahan</button>
+        </div>
+
+        <!-- SECTION: GOOGLE ADSENSE -->
+        <div id="section-ads" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Google AdSense Settings</h2>
+            <div class="form-group">
+                <label>Publisher ID</label>
+                <input type="text" id="adsPublisher" placeholder="ca-pub-xxxxxxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Ad Slot - Header</label>
+                <input type="text" id="adSlotHeader" placeholder="1234567890">
+            </div>
+            <div class="form-group">
+                <label>Ad Slot - Sidebar</label>
+                <input type="text" id="adSlotSidebar" placeholder="1234567891">
+            </div>
+            <div class="form-group">
+                <label>Ad Slot - Footer</label>
+                <input type="text" id="adSlotFooter" placeholder="1234567892">
+            </div>
+            <div class="form-group">
+                <label>Status Iklan</label>
+                <select id="adsStatus">
+                    <option value="enabled">Enabled - Tampilkan Iklan</option>
+                    <option value="disabled">Disabled - Sembunyikan Iklan</option>
+                </select>
+            </div>
+            <button onclick="saveAdsSettings()" class="btn">Simpan Pengaturan AdSense</button>
+            <div style="margin-top: 40px; padding: 20px; background: #1a1a1a; border-radius: 10px;">
+                <h3 style="margin-bottom: 15px;">Preview Ad Code</h3>
+                <pre style="color: #0f0; background: #000; padding: 15px; border-radius: 5px; overflow-x: auto;">
+&lt;script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"&gt;&lt;/script&gt;
+&lt;ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-xxxxxxxxxxxxxx"
+     data-ad-slot="1234567890"
+     data-ad-format="auto"&gt;&lt;/ins&gt;
+&lt;script&gt;(adsbygoogle = window.adsbygoogle || []).push({});&lt;/script&gt;
+                </pre>
+            </div>
+        </div>
+
+        <!-- SECTION: WHATSAPP SETTINGS -->
+        <div id="section-wa" class="admin-section">
+            <h2 style="margin-bottom: 30px;">WhatsApp Settings</h2>
+            <div class="form-group">
+                <label>Nomor WhatsApp Admin</label>
+                <input type="text" id="waNumber" placeholder="6281234567890">
+                <p style="color: #888; margin-top: 5px;">Gunakan format internasional tanpa + (contoh: 6281234567890)</p>
+            </div>
+            <div class="form-group">
+                <label>Pesan Default Order</label>
+                <textarea id="waMessage" rows="4">Halo, saya ingin memesan paket photography.</textarea>
+            </div>
+            <button onclick="saveWASettings()" class="btn">Simpan Pengaturan WA</button>
+        </div>
+
+        <!-- SECTION: PRICING -->
+        <div id="section-pricing" class="admin-section">
+            <h2 style="margin-bottom: 30px;">Kelola Paket Harga</h2>
+            <div id="pricingList"></div>
+            <button onclick="addPricingPackage()" class="btn btn-success" style="margin-top: 20px;">
+                <i class="fas fa-plus"></i> Tambah Paket Baru
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== AUTHENTICATION ====================
+        const ADMIN_PASSWORD = "admin123";
+        
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadAllData();
+            } else {
+                alert('Password salah!');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // ==================== GLOBAL DATA ====================
+        let siteData = {
+            pages: [
+                { id: 'home', title: 'Home', visible: true },
+                { id: 'portfolio', title: 'Portfolio', visible: true },
+                { id: 'wedding', title: 'Wedding', visible: true },
+                { id: 'about', title: 'About', visible: true },
+                { id: 'contact', title: 'Contact', visible: true }
+            ],
+            galleries: {
+                home: [],
+                portfolio: [],
+                wedding: [],
+                about: [],
+                contact: []
+            },
+            layout: 'classic',
+            hero: {
+                title: 'NEGATIVE SPACE',
+                subtitle: 'FINE ART PHOTOGRAPHY',
+                desc: 'Capturing moments in monochrome elegance.',
+                image: ''
+            },
+            adsense: {
+                publisher: '',
+                slotHeader: '',
+                slotSidebar: '',
+                slotFooter: '',
+                status: 'disabled'
+            },
+            wa: {
+                number: '6281234567890',
+                message: 'Halo, saya ingin memesan paket photography.'
+            },
+            pricing: [
+                { id: 1, name: 'Basic', price: '1500000', features: ['2 Jam Sesi', '50+ Foto Edit', 'Online Gallery'] },
+                { id: 2, name: 'Premium', price: '2800000', features: ['4 Jam Sesi', '100+ Foto Edit', 'Online Gallery', 'Album Cetak'] },
+                { id: 3, name: 'Exclusive', price: '4500000', features: ['Full Day', '200+ Foto Edit', 'Online Gallery', 'Album + Frame', 'Video Highlight'] }
+            ]
+        };
+
+        // ==================== INITIALIZATION ====================
+        function loadAllData() {
+            loadFromStorage();
+            renderPages();
+            renderGallerySelect();
+            renderExistingPhotos();
+            renderPricing();
+            updateDashboardStats();
+            loadHeroData();
+            loadWAData();
+            loadAdsData();
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem('negative_space_data');
+            if (saved) {
+                siteData = JSON.parse(saved);
+            } else {
+                // Add sample images
+                addSampleImages();
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('negative_space_data', JSON.stringify(siteData));
+        }
+
+        function addSampleImages() {
+            const sampleImages = [
+                { id: 1, title: 'Urban Elegance', category: 'Portrait', image: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=600', desc: 'Street photography' },
+                { id: 2, title: 'Midnight Portrait', category: 'Portrait', image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600', desc: 'Studio session' },
+                { id: 3, title: 'Wedding Moments', category: 'Wedding', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600', desc: 'Church wedding' }
+            ];
+            siteData.galleries.portfolio = sampleImages;
+            saveToStorage();
+        }
+
+        // ==================== PAGES MANAGEMENT ====================
+        function renderPages() {
+            const container = document.getElementById('pageList');
+            let html = '';
+            siteData.pages.forEach((page, index) => {
+                html += `
+                    <div class="page-card">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-file-alt" style="color: white;"></i>
+                            <div>
+                                <h3>${page.title}</h3>
+                                <p>ID: ${page.id} | Total Foto: ${siteData.galleries[page.id]?.length || 0}</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="editPage('${page.id}')" class="btn">Edit</button>
+                            <button onclick="togglePageVisibility('${page.id}')" class="btn ${page.visible ? 'btn-success' : 'btn-danger'}">
+                                ${page.visible ? 'Visible' : 'Hidden'}
+                            </button>
+                            ${page.id !== 'home' && page.id !== 'portfolio' ? 
+                                `<button onclick="deletePage('${page.id}')" class="btn btn-danger">Hapus</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function addNewPage() {
+            const pageId = prompt('Masukkan ID halaman (contoh: fashion, travel):', 'newpage');
+            const pageTitle = prompt('Masukkan judul halaman:', 'New Page');
+            
+            if (pageId && pageTitle) {
+                siteData.pages.push({ id: pageId, title: pageTitle, visible: true });
+                siteData.galleries[pageId] = [];
+                saveToStorage();
+                renderPages();
+                renderGallerySelect();
+            }
+        }
+
+        function deletePage(pageId) {
+            if (confirm(`Yakin ingin menghapus halaman ${pageId}?`)) {
+                siteData.pages = siteData.pages.filter(p => p.id !== pageId);
+                delete siteData.galleries[pageId];
+                saveToStorage();
+                renderPages();
+                renderGallerySelect();
+            }
+        }
+
+        function togglePageVisibility(pageId) {
+            const page = siteData.pages.find(p => p.id === pageId);
+            if (page) {
+                page.visible = !page.visible;
+                saveToStorage();
+                renderPages();
+            }
+        }
+
+        // ==================== GALLERY MANAGEMENT ====================
+        function renderGallerySelect() {
+            const select = document.getElementById('galleryPageSelect');
+            let options = '';
+            siteData.pages.forEach(page => {
+                options += `<option value="${page.id}">${page.title}</option>`;
+            });
+            select.innerHTML = options;
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('uploadPreview');
+                    preview.innerHTML = `
+                        <div style="position: relative; background: #1a1a1a; padding: 15px; border-radius: 10px;">
+                            <img src="${e.target.result}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                            <button onclick="confirmUpload('${e.target.result}')" style="width: 100%; margin-top: 10px; padding: 8px; background: white; color: black; border: none; border-radius: 5px; cursor: pointer;">
+                                Upload ke Gallery
+                            </button>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function confirmUpload(imageData) {
+            const pageId = document.getElementById('galleryPageSelect').value;
+            const title = document.getElementById('photoTitle').value || 'Untitled';
+            const category = document.getElementById('photoCategory').value;
+
+            const newPhoto = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                image: imageData,
+                desc: `${category} photography`
+            };
+
+            if (!siteData.galleries[pageId]) {
+                siteData.galleries[pageId] = [];
+            }
+
+            siteData.galleries[pageId].push(newPhoto);
+            saveToStorage();
+            
+            document.getElementById('photoTitle').value = '';
+            document.getElementById('uploadPreview').innerHTML = '';
+            document.getElementById('fileInput').value = '';
+            
+            renderExistingPhotos();
+            updateDashboardStats();
+            alert('Foto berhasil diupload!');
+        }
+
+        function renderExistingPhotos() {
+            const container = document.getElementById('existingPhotos');
+            let html = '';
+            
+            Object.keys(siteData.galleries).forEach(pageId => {
+                siteData.galleries[pageId].forEach(photo => {
+                    html += `
+                        <div style="background: #1a1a1a; padding: 15px; border-radius: 10px;">
+                            <img src="${photo.image}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                            <p style="margin-top: 10px; font-weight: 600;">${photo.title}</p>
+                            <p style="color: #888; font-size: 0.9rem;">${photo.category}</p>
+                            <button onclick="deletePhoto('${pageId}', ${photo.id})" style="width: 100%; margin-top: 10px; padding: 5px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                Hapus
+                            </button>
+                        </div>
+                    `;
+                });
+            });
+            
+            container.innerHTML = html || '<p style="color: #888;">Belum ada foto</p>';
+        }
+
+        function deletePhoto(pageId, photoId) {
+            if (confirm('Yakin ingin menghapus foto ini?')) {
+                siteData.galleries[pageId] = siteData.galleries[pageId].filter(p => p.id !== photoId);
+                saveToStorage();
+                renderExistingPhotos();
+                updateDashboardStats();
+            }
+        }
+
+        // ==================== LAYOUT MANAGEMENT ====================
+        function selectLayout(layout) {
+            document.querySelectorAll('.layout-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            siteData.layout = layout;
+        }
+
+        function applyLayout() {
+            saveToStorage();
+            alert(`Layout berhasil diubah ke ${siteData.layout}`);
+        }
+
+        function applyLayoutToPage() {
+            const pageId = prompt('Masukkan ID halaman:');
+            if (pageId) {
+                alert(`Layout diterapkan ke halaman ${pageId}`);
+            }
+        }
+
+        // ==================== HERO MANAGEMENT ====================
+        function loadHeroData() {
+            document.getElementById('heroTitle').value = siteData.hero.title || 'NEGATIVE SPACE';
+            document.getElementById('heroSubtitle').value = siteData.hero.subtitle || 'FINE ART PHOTOGRAPHY';
+            document.getElementById('heroDesc').value = siteData.hero.desc || 'Capturing moments in monochrome elegance.';
+        }
+
+        function changeHeroImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    siteData.hero.image = e.target.result;
+                    saveToStorage();
+                    alert('Hero image updated!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveHeroSettings() {
+            siteData.hero.title = document.getElementById('heroTitle').value;
+            siteData.hero.subtitle = document.getElementById('heroSubtitle').value;
+            siteData.hero.desc = document.getElementById('heroDesc').value;
+            saveToStorage();
+            alert('Hero settings saved!');
+        }
+
+        // ==================== ADSENSE MANAGEMENT ====================
+        function loadAdsData() {
+            document.getElementById('adsPublisher').value = siteData.adsense.publisher || '';
+            document.getElementById('adSlotHeader').value = siteData.adsense.slotHeader || '';
+            document.getElementById('adSlotSidebar').value = siteData.adsense.slotSidebar || '';
+            document.getElementById('adSlotFooter').value = siteData.adsense.slotFooter || '';
+            document.getElementById('adsStatus').value = siteData.adsense.status || 'disabled';
+        }
+
+        function saveAdsSettings() {
+            siteData.adsense = {
+                publisher: document.getElementById('adsPublisher').value,
+                slotHeader: document.getElementById('adSlotHeader').value,
+                slotSidebar: document.getElementById('adSlotSidebar').value,
+                slotFooter: document.getElementById('adSlotFooter').value,
+                status: document.getElementById('adsStatus').value
+            };
+            saveToStorage();
+            alert('Google AdSense settings saved!');
+        }
+
+        // ==================== WHATSAPP MANAGEMENT ====================
+        function loadWAData() {
+            document.getElementById('waNumber').value = siteData.wa.number || '6281234567890';
+            document.getElementById('waMessage').value = siteData.wa.message || 'Halo, saya ingin memesan paket photography.';
+        }
+
+        function saveWASettings() {
+            siteData.wa = {
+                number: document.getElementById('waNumber').value,
+                message: document.getElementById('waMessage').value
+            };
+            saveToStorage();
+            alert('WhatsApp settings saved!');
+        }
+
+        // ==================== PRICING MANAGEMENT ====================
+        function renderPricing() {
+            const container = document.getElementById('pricingList');
+            let html = '';
+            siteData.pricing.forEach((pkg, index) => {
+                html += `
+                    <div style="background: #1a1a1a; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h3 style="font-size: 1.5rem;">${pkg.name}</h3>
+                                <p style="font-size: 2rem; color: white; margin: 15px 0;">Rp ${parseInt(pkg.price).toLocaleString()}</p>
+                                <ul style="list-style: none;">
+                                    ${pkg.features.map(f => `<li style="margin-bottom: 8px;"><i class="fas fa-check" style="color: #28a745;"></i> ${f}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="editPackage(${index})" class="btn">Edit</button>
+                                <button onclick="deletePackage(${index})" class="btn btn-danger">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function addPricingPackage() {
+            const name = prompt('Nama paket:', 'New Package');
+            const price = prompt('Harga:', '1000000');
+            if (name && price) {
+                siteData.pricing.push({
+                    id: Date.now(),
+                    name: name,
+                    price: price,
+                    features: ['Feature 1', 'Feature 2', 'Feature 3']
+                });
+                saveToStorage();
+                renderPricing();
+            }
+        }
+
+        // ==================== DASHBOARD STATS ====================
+        function updateDashboardStats() {
+            let total = 0;
+            Object.keys(siteData.galleries).forEach(page => {
+                total += siteData.galleries[page].length;
+            });
+            document.getElementById('totalPhotos').textContent = total;
+            document.getElementById('totalPages').textContent = siteData.pages.length;
+        }
+
+        // ==================== UI UTILITIES ====================
+        function showSection(sectionId) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`section-${sectionId}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Initialize
+        window.onload = function() {
+            // Check if already logged in via session
+            loadAllData();
+        };
+    </script>
+</body>
+</html>
